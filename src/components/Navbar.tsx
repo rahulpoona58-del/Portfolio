@@ -1,12 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Download } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
-// Inline social SVGs for robust builds
-const Github = ({ size = 20, className = "" }: { size?: number; className?: string }) => (
+const navLinks = [
+  { name: "Work", href: "#work" },
+  { name: "About", href: "#about" },
+  { name: "Stack", href: "#stack" },
+  { name: "Process", href: "#process" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+];
+
+const GithubIcon = ({ size = 17 }: { size?: number }) => (
   <svg
-    xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
     viewBox="0 0 24 24"
@@ -15,16 +22,15 @@ const Github = ({ size = 20, className = "" }: { size?: number; className?: stri
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className={className}
+    className="transition-transform group-hover:scale-110"
   >
     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
     <path d="M9 18c-4.51 2-5-2-7-2" />
   </svg>
 );
 
-const Linkedin = ({ size = 20, className = "" }: { size?: number; className?: string }) => (
+const LinkedinIcon = ({ size = 17 }: { size?: number }) => (
   <svg
-    xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
     viewBox="0 0 24 24"
@@ -33,7 +39,7 @@ const Linkedin = ({ size = 20, className = "" }: { size?: number; className?: st
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className={className}
+    className="transition-transform group-hover:scale-110"
   >
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect width="4" height="12" x="2" y="9" />
@@ -41,64 +47,35 @@ const Linkedin = ({ size = 20, className = "" }: { size?: number; className?: st
   </svg>
 );
 
-const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
-  { name: "Certifications", href: "#certifications" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Contact", href: "#contact" },
-];
-
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("work");
   const [scrolled, setScrolled] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
 
-  // Monitor scroll for styling navbar and active section
   useEffect(() => {
     const handleScroll = () => {
-      // Navbar background transparency control
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 24);
 
-      // Active section highlight tracking
-      const sections = navLinks.map((link) => link.href.substring(1));
-      let currentSection = "";
-
+      // Section highlight
+      const sections = navLinks.map((l) => l.href.substring(1));
+      let current = "";
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          // Adjust threshold based on layout height
-          if (rect.top <= 120 && rect.bottom >= 120) {
-            currentSection = section;
+          if (rect.top <= 140 && rect.bottom >= 140) {
+            current = section;
             break;
           }
         }
       }
-      if (currentSection) {
-        setActiveSection(currentSection);
-      }
+      if (current) setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Trigger initial
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-    // Optional implementation of dark class on HTML
-    if (typeof document !== "undefined") {
-      document.documentElement.classList.toggle("light-mode");
-    }
-  };
 
   const handleLinkClick = (href: string) => {
     setIsOpen(false);
@@ -110,29 +87,31 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
+      <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-bg-dark/85 border-b border-white/5 py-4 backdrop-blur-md"
-            : "bg-transparent py-6 border-b border-transparent"
+            ? "py-3 bg-[#050505]/80 backdrop-blur-md border-b border-white/[0.06]"
+            : "py-6 bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
-          {/* Logo */}
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 flex items-center justify-between">
+          {/* Left Brand */}
           <a
             href="#home"
-            className="text-2xl font-bold tracking-tight bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent transition-all duration-300 hover:scale-105"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
-              setActiveSection("");
             }}
+            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F5F5F5]"
           >
-            Rahul.
+            <span className="font-heading text-base font-bold tracking-tight">Rahul Poona</span>
+            <span className="hidden sm:inline-block font-mono text-[11px] text-[#71717A] border border-white/[0.08] px-2 py-0.5 rounded-full group-hover:border-[#38BDF8]/40 group-hover:text-[#38BDF8] transition-colors">
+              CS &apos;27
+            </span>
           </a>
 
-          {/* Center Links - Desktop */}
-          <div className="hidden lg:flex items-center space-x-8">
+          {/* Center Links (Desktop) */}
+          <nav className="hidden md:flex items-center gap-1 bg-[#0A0A0D]/70 border border-white/[0.08] px-3 py-1.5 rounded-full backdrop-blur-sm">
             {navLinks.map((link) => {
               const id = link.href.substring(1);
               const isActive = activeSection === id;
@@ -144,90 +123,83 @@ export default function Navbar() {
                     e.preventDefault();
                     handleLinkClick(link.href);
                   }}
-                  className={`text-sm font-medium transition-all duration-200 hover:text-accent-cyan relative py-1 ${
-                    isActive ? "text-accent-blue font-semibold" : "text-text-secondary"
+                  className={`relative px-3.5 py-1 text-xs font-medium rounded-full transition-colors duration-200 ${
+                    isActive
+                      ? "text-[#F5F5F5] font-semibold"
+                      : "text-[#A1A1AA] hover:text-[#F5F5F5]"
                   }`}
                 >
-                  {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-accent-blue to-accent-cyan shadow-[0_0_8px_rgba(0,194,255,0.8)]" />
+                    <span className="absolute inset-0 bg-white/[0.08] rounded-full -z-10" />
                   )}
+                  {link.name}
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Right Controls - Desktop */}
-          <div className="hidden lg:flex items-center space-x-4">
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full border border-white/10 hover:border-accent-cyan/30 text-text-secondary hover:text-accent-cyan hover:shadow-glow-cyan-sm transition-all duration-200 cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            {/* GitHub */}
+          {/* Right Controls */}
+          <div className="hidden md:flex items-center gap-3">
             <a
-              href="https://github.com"
+              href="https://github.com/rahulpoona58-del"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full border border-white/10 hover:border-accent-blue/30 text-text-secondary hover:text-accent-blue hover:shadow-glow-blue-sm transition-all duration-200"
+              className="group p-2 rounded-lg text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-white/[0.05] transition-all"
               aria-label="GitHub Profile"
             >
-              <Github size={18} />
+              <GithubIcon />
             </a>
 
-            {/* LinkedIn */}
             <a
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full border border-white/10 hover:border-accent-blue/30 text-text-secondary hover:text-accent-blue hover:shadow-glow-blue-sm transition-all duration-200"
+              className="group p-2 rounded-lg text-[#A1A1AA] hover:text-[#38BDF8] hover:bg-white/[0.05] transition-all"
               aria-label="LinkedIn Profile"
             >
-              <Linkedin size={18} />
+              <LinkedinIcon />
             </a>
 
-            {/* Resume Download Button */}
             <a
-              href="/resume.pdf"
-              download="Rahul_Poona_Resume.pdf"
-              className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan text-white hover:shadow-glow-cyan transition-all duration-300 hover:scale-105"
+              href="/Rahul-Poona-Resume.pdf"
+              download="Rahul-Poona-Resume.pdf"
+              className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg border border-white/[0.12] bg-white/[0.03] text-[#F5F5F5] hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/5 hover:text-[#38BDF8] transition-all"
             >
-              <Download size={14} />
-              Resume
+              <span>Resume</span>
+              <ArrowUpRight size={13} className="opacity-70" />
             </a>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="flex items-center space-x-3 lg:hidden">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full border border-white/10 text-text-secondary transition-all"
-              aria-label="Toggle theme"
+          {/* Mobile Menu Button */}
+          <div className="flex items-center gap-3 md:hidden">
+            <a
+              href="/Rahul-Poona-Resume.pdf"
+              download="Rahul-Poona-Resume.pdf"
+              className="text-xs px-2.5 py-1 rounded border border-white/10 text-[#A1A1AA]"
             >
-              {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
+              Resume
+            </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-full border border-white/10 text-text-primary hover:border-accent-cyan/30 hover:text-accent-cyan transition-all duration-200"
-              aria-label="Open menu"
+              className="p-1.5 rounded-lg border border-white/[0.08] text-[#F5F5F5] hover:bg-white/[0.05]"
+              aria-label="Toggle navigation"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              {isOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu Drawer Overlay */}
+      {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-45 bg-bg-dark/95 backdrop-blur-lg flex flex-col justify-center items-center transition-all duration-500 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex flex-col items-center space-y-6 w-full max-w-sm px-8">
+        <div className="flex flex-col space-y-6 max-w-xs">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">
+            Navigation
+          </span>
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -236,42 +208,32 @@ export default function Navbar() {
                 e.preventDefault();
                 handleLinkClick(link.href);
               }}
-              className="text-xl font-medium text-text-secondary hover:text-accent-cyan transition-colors"
+              className="font-heading text-2xl font-bold text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
             >
               {link.name}
             </a>
           ))}
 
-          <div className="w-full h-[1px] bg-white/10 my-4" />
-
-          {/* Mobile Socials and Resume */}
-          <div className="flex items-center space-x-6">
+          <div className="pt-6 border-t border-white/[0.08] flex items-center gap-5">
             <a
-              href="https://github.com"
+              href="https://github.com/rahulpoona58-del"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-full border border-white/10 text-text-secondary hover:text-accent-blue transition-all"
+              className="flex items-center gap-2 text-xs text-[#A1A1AA] hover:text-white"
             >
-              <Github size={20} />
+              <GithubIcon size={18} />
+              <span>GitHub</span>
             </a>
             <a
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-full border border-white/10 text-text-secondary hover:text-accent-blue transition-all"
+              className="flex items-center gap-2 text-xs text-[#A1A1AA] hover:text-[#38BDF8]"
             >
-              <Linkedin size={20} />
+              <LinkedinIcon size={18} />
+              <span>LinkedIn</span>
             </a>
           </div>
-
-          <a
-            href="/resume.pdf"
-            download="Rahul_Poona_Resume.pdf"
-            className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan text-white font-semibold text-sm hover:shadow-glow-cyan transition-all"
-          >
-            <Download size={16} />
-            Download Resume
-          </a>
         </div>
       </div>
     </>

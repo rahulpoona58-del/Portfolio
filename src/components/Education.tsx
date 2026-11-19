@@ -1,162 +1,104 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, MapPin, GraduationCap, School } from "lucide-react";
 
-interface TimelineItem {
+interface EducationEntry {
+  period: string;
   degree: string;
   institution: string;
   location: string;
-  duration: string;
-  gradeLabel: string;
-  gradeValue: string;
-  icon: React.ReactNode;
+  tag?: string;
+  grade: string;
 }
 
+const educationList: EducationEntry[] = [
+  {
+    period: "2023 — 2027",
+    degree: "B.Tech in Computer Science Engineering (Big Data Analytics)",
+    institution: "Parul Institute of Engineering & Technology, Parul University",
+    location: "Vadodara, Gujarat, India",
+    tag: "Final Year",
+    grade: "CGPA 7.16 / 10",
+  },
+  {
+    period: "2021 — 2023",
+    degree: "Higher Secondary (Class XII - Science Stream)",
+    institution: "The Imperial Science School",
+    location: "Rajkot, Gujarat, India",
+    grade: "Score: 60.33%",
+  },
+  {
+    period: "2019 — 2021",
+    degree: "Secondary Education (Class X)",
+    institution: "The Imperial High School",
+    location: "Rajkot, Gujarat, India",
+    grade: "Score: 84.50%",
+  },
+];
+
 export default function Education() {
-  const educationData: TimelineItem[] = [
-    {
-      degree: "B.Tech in Computer Science Engineering (Big Data Analytics)",
-      institution: "Parul Institute of Engineering & Technology",
-      location: "Vadodara, Gujarat",
-      duration: "Aug 2023 – Jun 2027",
-      gradeLabel: "CGPA",
-      gradeValue: "7.16/10",
-      icon: <GraduationCap size={20} className="text-accent-blue" />,
-    },
-    {
-      degree: "Higher Secondary (Class XII - Science)",
-      institution: "The Imperial Science School",
-      location: "Rajkot, Gujarat",
-      duration: "2021 – 2023",
-      gradeLabel: "Percentage",
-      gradeValue: "60.33%",
-      icon: <School size={20} className="text-accent-cyan" />,
-    },
-    {
-      degree: "Secondary Education (Class X)",
-      institution: "The Imperial High School",
-      location: "Rajkot, Gujarat",
-      duration: "2019 – 2021",
-      gradeLabel: "Percentage",
-      gradeValue: "84.50%",
-      icon: <School size={20} className="text-accent-blue" />,
-    },
-  ];
-
-  const cardVariantsLeft = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-  };
-
-  const cardVariantsRight = {
-    hidden: { opacity: 0, x: 50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-  };
-
   return (
-    <section id="education" className="py-24 px-6 lg:px-12 relative overflow-hidden bg-bg-dark">
-      {/* Background glow overlay */}
-      <div className="absolute top-1/2 right-0 w-80 h-80 rounded-full bg-glow-radial-cyan pointer-events-none z-0" />
+    <section id="education" className="py-28 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
+      {/* Section Tag */}
+      <div className="flex items-center gap-2 mb-8">
+        <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-widest">[ 05 ]</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">Academic Foundation</span>
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Header */}
-        <div className="text-center mb-20">
-          <motion.h2
+      {/* Main Headline */}
+      <div className="max-w-2xl mb-16">
+        <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F5F5]">
+          Education
+        </h2>
+        <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          Structured coursework in computer science theory, algorithms, big data architectures, and analytical computing.
+        </p>
+      </div>
+
+      {/* Editorial Timeline (Typography and Spacing) */}
+      <div className="divide-y divide-white/[0.08]">
+        {educationList.map((item, index) => (
+          <motion.div
+            key={item.period}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2"
+            transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" as const }}
+            className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline group"
           >
-            Education <span className="bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent">Timeline</span>
-          </motion.h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full" />
-        </div>
+            {/* Period */}
+            <div className="md:col-span-3">
+              <span className="font-mono text-sm font-semibold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors">
+                {item.period}
+              </span>
+              {item.tag && (
+                <span className="block mt-1 font-mono text-[10px] text-[#38BDF8] uppercase tracking-wider">
+                  {item.tag}
+                </span>
+              )}
+            </div>
 
-        {/* Timeline Container */}
-        <div className="relative">
-          {/* Vertical central timeline line */}
-          <div className="absolute left-[30px] lg:left-1/2 top-0 bottom-0 w-[3px] bg-gradient-to-b from-accent-blue via-accent-cyan to-accent-blue -translate-x-1/2 shadow-[0_0_10px_rgba(0,194,255,0.4)]" />
+            {/* Degree & Institution */}
+            <div className="md:col-span-6 space-y-1.5">
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F5F5F5]">
+                {item.degree}
+              </h3>
+              <p className="text-sm text-[#A1A1AA]">
+                {item.institution}
+              </p>
+              <p className="font-mono text-xs text-[#71717A]">
+                {item.location}
+              </p>
+            </div>
 
-          {/* Timeline Nodes */}
-          <div className="space-y-12">
-            {educationData.map((item, index) => {
-              const isEven = index % 2 === 0;
-              return (
-                <div
-                  key={index}
-                  className={`flex flex-col lg:flex-row items-stretch w-full ${
-                    isEven ? "lg:flex-row-reverse" : ""
-                  }`}
-                >
-                  {/* Left spacer on desktop */}
-                  <div className="hidden lg:block w-1/2" />
-
-                  {/* Central timeline node bubble */}
-                  <div className="absolute left-[30px] lg:left-1/2 w-10 h-10 rounded-full bg-[#050B14] border-2 border-accent-cyan shadow-[0_0_15px_rgba(0,194,255,0.6)] flex items-center justify-center -translate-x-1/2 z-20">
-                    <div className="w-5 h-5 rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan animate-pulse" />
-                  </div>
-
-                  {/* Content card container */}
-                  <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    variants={isEven ? cardVariantsRight : cardVariantsLeft}
-                    className="w-full lg:w-1/2 pl-[70px] lg:pl-0 lg:px-12"
-                  >
-                    <div className="glass-card p-6 relative group hover:border-accent-cyan/35 hover:shadow-glow-cyan-sm">
-                      {/* Triangle accent pointing to line on desktop */}
-                      <div
-                        className={`hidden lg:block absolute top-6 w-0 h-0 border-y-8 border-y-transparent ${
-                          isEven
-                            ? "left-[-8px] border-r-8 border-r-white/10"
-                            : "right-[-8px] border-l-8 border-l-white/10"
-                        }`}
-                      />
-
-                      {/* Header with icon and duration */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3 border-b border-white/5">
-                        <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-full bg-white/5 group-hover:bg-white/10 transition-colors">
-                            {item.icon}
-                          </div>
-                          <span className="flex items-center gap-1.5 text-xs text-accent-cyan font-semibold tracking-wider">
-                            <Calendar size={13} />
-                            {item.duration}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-xs text-text-secondary">
-                          <MapPin size={13} />
-                          <span>{item.location}</span>
-                        </div>
-                      </div>
-
-                      {/* Degree Title */}
-                      <h3 className="text-lg font-bold text-white mb-2 leading-snug group-hover:text-accent-cyan transition-colors">
-                        {item.degree}
-                      </h3>
-
-                      {/* Institution Name */}
-                      <p className="text-text-secondary text-sm font-medium mb-4">
-                        {item.institution}
-                      </p>
-
-                      {/* Grade Info */}
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/5">
-                        <span className="text-xs text-text-secondary font-medium">{item.gradeLabel}:</span>
-                        <span className="text-sm font-bold text-accent-cyan">{item.gradeValue}</span>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
+            {/* Grade Metadata */}
+            <div className="md:col-span-3 md:text-right">
+              <span className="inline-block font-mono text-xs text-[#F5F5F5] bg-white/[0.03] border border-white/[0.08] px-3 py-1 rounded-full">
+                {item.grade}
+              </span>
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

@@ -1,13 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ExternalLink, Code, CheckCircle } from "lucide-react";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-// Custom inline Github icon
-const Github = ({ size = 16, className = "" }: { size?: number; className?: string }) => (
+const GithubIcon = ({ size = 14 }: { size?: number }) => (
   <svg
-    xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
     viewBox="0 0 24 24"
@@ -16,7 +15,6 @@ const Github = ({ size = 16, className = "" }: { size?: number; className?: stri
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className={className}
   >
     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
     <path d="M9 18c-4.51 2-5-2-7-2" />
@@ -24,182 +22,273 @@ const Github = ({ size = 16, className = "" }: { size?: number; className?: stri
 );
 
 interface Project {
+  number: string;
   title: string;
+  tagline: string;
+  category: string;
   description: string;
   image: string;
-  features: string[];
+  highlights: string[];
   techStack: string[];
   liveLink: string;
   codeLink: string;
 }
 
-export default function Projects() {
-  const projects: Project[] = [
-    {
-      title: "Lost and Found Child Detection System",
-      description: "AI-powered platform for identifying and tracking missing children using facial recognition technology. It allows authorities and parents to upload queries and scans feeds in real-time.",
-      image: "/project1.png",
-      features: ["Real-Time Face Detection", "AI Face Recognition", "Secure MongoDB Storage", "FastAPI Backend"],
-      techStack: ["React.js", "Tailwind CSS", "FastAPI", "MongoDB", "OpenCV", "TensorFlow"],
-      liveLink: "https://github.com",
-      codeLink: "https://github.com",
-    },
-    {
-      title: "Smart Pilgrimage Environmental Monitoring System",
-      description: "IoT and AI-based environmental telemetry and crowd safety dashboard for pilgrimage management, tracking microclimate factors and predictive overcrowding metrics.",
-      image: "/project2.png",
-      features: ["Real-Time Sensor Telemetry", "Predictive Analytics", "Interactive Dashboards", "MQTT Messaging"],
-      techStack: ["React", "Node.js", "MQTT", "Python", "MongoDB", "Express"],
-      liveLink: "https://github.com",
-      codeLink: "https://github.com",
-    },
-    {
-      title: "Spotify Playlist Analyzer",
-      description: "AI-powered music analytics and playlist insights platform. Extracts audio features from the Spotify API and groups songs using unsupervised machine learning clusters.",
-      image: "/project3.png",
-      features: ["Audio Feature Extraction", "Sentiment Mapping", "Dynamic Recommendations", "Custom Dashboard"],
-      techStack: ["React.js", "Tailwind CSS", "Python", "Spotify API", "Scikit-learn"],
-      liveLink: "https://github.com",
-      codeLink: "https://github.com",
-    },
-    {
-      title: "AI Resume Screening Platform",
-      description: "Deep learning based resume parser and candidate ranking application using Natural Language Processing (NLP). Automatically parses uploads, scores candidates, and ranks match fit.",
-      image: "/project4.png",
-      features: ["Resume Scoring", "Automated PDF Parsing", "Candidate Matching", "ATS Optimization"],
-      techStack: ["React", "Node.js", "Python", "Spacy", "FastAPI", "Tailwind"],
-      liveLink: "https://github.com",
-      codeLink: "https://github.com",
-    },
-  ];
+const projects: Project[] = [
+  {
+    number: "01",
+    title: "Lost and Found Child Detection System",
+    tagline: "Facial Recognition & Tracking Platform",
+    category: "Computer Vision • Deep Learning",
+    description:
+      "An AI-powered identification platform designed to assist authorities and families in locating missing individuals. Implements real-time facial recognition pipelines over video streams and image queries with low-latency matching against central databases.",
+    image: "/project1.png",
+    highlights: [
+      "Real-Time Face Detection & Feature Extraction",
+      "AI Recognition with High Accuracy Confidence",
+      "Secure MongoDB Storage for Fast Queries",
+      "High-Throughput FastAPI REST Backend",
+    ],
+    techStack: ["React.js", "Tailwind CSS", "FastAPI", "MongoDB", "OpenCV", "TensorFlow"],
+    liveLink: "https://github.com/rahulpoona58-del",
+    codeLink: "https://github.com/rahulpoona58-del",
+  },
+  {
+    number: "02",
+    title: "Smart Pilgrimage Environmental Monitoring System",
+    tagline: "IoT Telemetry & Safety Intelligence Dashboard",
+    category: "IoT Systems • Predictive Analytics",
+    description:
+      "A comprehensive telemetry management system built to monitor crowd safety and microclimate conditions across pilgrimage transit points. Ingests distributed sensor streams via MQTT and computes predictive safety indices.",
+    image: "/project2.png",
+    highlights: [
+      "Real-Time Telemetry Ingestion via MQTT",
+      "Predictive Microclimate & Crowd Analytics",
+      "Interactive Multi-Metric Geospatial UI",
+      "Reliable Event-Driven Node.js Architecture",
+    ],
+    techStack: ["React", "Node.js", "MQTT", "Python", "MongoDB", "Express"],
+    liveLink: "https://github.com/rahulpoona58-del",
+    codeLink: "https://github.com/rahulpoona58-del",
+  },
+  {
+    number: "03",
+    title: "Spotify Playlist Analyzer",
+    tagline: "Audio Feature Extraction & Unsupervised ML",
+    category: "Data Mining • Machine Learning",
+    description:
+      "An analytics application analyzing song dynamics and catalog coherence using Spotify Web API metrics. Applies unsupervised clustering to uncover sonic profiles, valence, and tempo patterns across custom user playlists.",
+    image: "/project3.png",
+    highlights: [
+      "Deep Audio Feature Extraction from Spotify API",
+      "Unsupervised Clustering for Mood Mapping",
+      "Data Visualization with Dynamic Radar Plots",
+      "Automated Track Recommendations Pipeline",
+    ],
+    techStack: ["React.js", "Tailwind CSS", "Python", "Spotify API", "Scikit-learn"],
+    liveLink: "https://github.com/rahulpoona58-del",
+    codeLink: "https://github.com/rahulpoona58-del",
+  },
+  {
+    number: "04",
+    title: "AI Resume Screening Platform",
+    tagline: "NLP Document Parsing & ATS Scoring",
+    category: "Natural Language Processing • Machine Learning",
+    description:
+      "A machine learning application that parses unstructured curriculum vitae documents, extracts semantic skill competencies, and scores candidates against role profiles using NLP vector similarity.",
+    image: "/project4.png",
+    highlights: [
+      "Semantic Skill Extraction & Text Normalization",
+      "Algorithmic Resume Match Scoring",
+      "Automated Multi-Format Document Parsing",
+      "Streamlined Applicant Tracking Workflow",
+    ],
+    techStack: ["React", "Node.js", "Python", "Spacy", "FastAPI", "Tailwind"],
+    liveLink: "https://github.com/rahulpoona58-del",
+    codeLink: "https://github.com/rahulpoona58-del",
+  },
+];
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" as const } },
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // Smooth mouse tilt coordinates
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x, { stiffness: 150, damping: 20 });
+  const mouseYSpring = useSpring(y, { stiffness: 150, damping: 20 });
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["5deg", "-5deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-5deg", "5deg"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
   };
 
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  const isEven = index % 2 === 0;
+
   return (
-    <section id="projects" className="py-24 px-6 lg:px-12 relative overflow-hidden bg-bg-dark">
-      {/* Background glow blob */}
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full bg-glow-radial pointer-events-none z-0" />
-      
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Header */}
-        <div className="text-center mb-20">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3"
-          >
-            Featured <span className="bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent">Projects</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-text-secondary text-sm sm:text-base max-w-xl mx-auto"
-          >
-            Showcasing practical experience in AI, data analytics, and full-stack development.
-          </motion.p>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full mt-4" />
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: "easeOut" as const }}
+      className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center py-12 ${
+        index !== 0 ? "border-t border-white/[0.08]" : ""
+      }`}
+    >
+      {/* Project Visual Container */}
+      <div className={`lg:col-span-7 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+        <motion.div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{
+            rotateX,
+            rotateY,
+            transformStyle: "preserve-3d",
+          }}
+          className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0A0A0D] group transition-all duration-300 hover:border-white/20"
+        >
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 650px"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent pointer-events-none" />
+
+          {/* Micro Project Index on Image */}
+          <div className="absolute top-4 left-4 font-mono text-xs text-[#F5F5F5] bg-[#050505]/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/[0.1]">
+            {project.number}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Project Metadata & Details */}
+      <div className={`lg:col-span-5 space-y-6 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
+        {/* Category Header */}
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-wider">
+            {project.category}
+          </span>
         </div>
 
-        {/* Project List */}
-        <div className="flex flex-col space-y-16 lg:space-y-24">
-          {projects.map((project, index) => {
-            const isEven = index % 2 === 0;
-            return (
-              <motion.div
-                key={index}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-120px" }}
-                variants={cardVariants}
-                className={`flex flex-col ${
-                  isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-                } gap-8 lg:gap-12 items-center bg-white/[0.02] border border-white/5 rounded-[20px] p-6 lg:p-8 hover:border-accent-cyan/25 hover:shadow-glow-cyan-sm transition-all duration-300 group`}
-              >
-                {/* Project Image */}
-                <div className="w-full lg:w-1/2 relative aspect-video rounded-[15px] overflow-hidden border border-white/10 z-10 shrink-0">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/40 to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-300" />
-                </div>
-
-                {/* Project Details */}
-                <div className="w-full lg:w-1/2 flex flex-col space-y-5">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-wide group-hover:text-accent-cyan transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Features List */}
-                  <div>
-                    <span className="text-xs font-semibold text-white/50 uppercase tracking-widest block mb-2.5">Key Highlights</span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {project.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-center gap-2 text-text-secondary text-xs sm:text-sm">
-                          <CheckCircle className="text-accent-blue shrink-0" size={14} />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Tech stack pills */}
-                  <div>
-                    <span className="text-xs font-semibold text-white/50 uppercase tracking-widest block mb-2.5">Technologies Used</span>
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-1 text-[11px] font-medium rounded bg-white/5 border border-white/5 text-text-secondary"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center gap-4 pt-3">
-                    <a
-                      href={project.liveLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-cyan text-white text-xs font-bold hover:shadow-glow-cyan transition-all hover:scale-105"
-                    >
-                      <ExternalLink size={14} />
-                      View Live
-                    </a>
-                    <a
-                      href={project.codeLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-accent-blue/30 text-white text-xs font-bold hover:bg-white/10 hover:shadow-glow-blue-sm transition-all hover:scale-105"
-                    >
-                      <Github size={14} />
-                      View Code
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+        {/* Title */}
+        <div className="space-y-1">
+          <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
+            {project.title}
+          </h3>
+          <p className="font-mono text-xs text-[#A1A1AA] uppercase tracking-wider">
+            {project.tagline}
+          </p>
         </div>
 
+        {/* Description */}
+        <p className="text-sm text-[#A1A1AA] leading-relaxed">
+          {project.description}
+        </p>
+
+        {/* Key Technical Highlights */}
+        <div className="space-y-2 pt-1">
+          <span className="font-mono text-[10px] uppercase text-[#71717A] tracking-widest block">
+            Key Architecture & Features
+          </span>
+          <ul className="space-y-1.5">
+            {project.highlights.map((feat, fIdx) => (
+              <li key={fIdx} className="flex items-center gap-2 text-xs text-[#A1A1AA]">
+                <span className="w-1 h-1 rounded-full bg-[#38BDF8]" />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Tech Stack Chips */}
+        <div className="flex flex-wrap gap-2 pt-2">
+          {project.techStack.map((tech, tIdx) => (
+            <span
+              key={tIdx}
+              className="px-2.5 py-1 text-[11px] font-mono rounded bg-white/[0.04] border border-white/[0.08] text-[#A1A1AA]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Action Links */}
+        <div className="flex items-center gap-4 pt-3">
+          <a
+            href={project.liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/link inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
+          >
+            <span>View Project</span>
+            <ArrowUpRight size={14} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+          </a>
+
+          <a
+            href={project.codeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/code inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] hover:text-[#F5F5F5] transition-colors"
+          >
+            <GithubIcon size={14} />
+            <span>Source</span>
+          </a>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="work" className="py-28 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
+      {/* Section Tag */}
+      <div className="flex items-center justify-between mb-16">
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-widest">[ 02 ]</span>
+          <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">Featured Work</span>
+        </div>
+
+        <span className="font-mono text-xs text-[#71717A]">
+          4 Case Studies
+        </span>
+      </div>
+
+      {/* Main Headline */}
+      <div className="mb-14 max-w-2xl">
+        <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F5F5]">
+          Selected Engineering Projects
+        </h2>
+        <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          Production systems, deep learning models, and telemetry dashboards built for performance and real-world utility.
+        </p>
+      </div>
+
+      {/* Projects Showcase List */}
+      <div className="space-y-4">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.number} project={project} index={index} />
+        ))}
       </div>
     </section>
   );

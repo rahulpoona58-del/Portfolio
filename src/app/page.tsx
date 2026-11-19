@@ -1,37 +1,37 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import TechStack from "@/components/TechStack";
+import BuildProcess from "@/components/BuildProcess";
 import Education from "@/components/Education";
 import Certifications from "@/components/Certifications";
-import Achievements from "@/components/Achievements";
+import CurrentlyExploring from "@/components/CurrentlyExploring";
+import GitHubSection from "@/components/GitHubSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import CanvasParticles from "@/components/CanvasParticles";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full bg-bg-dark overflow-hidden flex flex-col justify-between">
-      {/* High-fidelity Canvas Particle Network Background */}
-      <CanvasParticles />
-
-      {/* Navigation Header */}
+    <main className="relative min-h-screen w-full bg-[#050505] text-[#F5F5F5] flex flex-col justify-between selection:bg-[#38BDF8]/20 selection:text-[#38BDF8]">
+      {/* Minimal Sticky Navigation */}
       <Navbar />
 
-      {/* Main Sections */}
+      {/* Main Editorial Sections */}
       <div className="flex-1 w-full flex flex-col">
         <Hero />
         <About />
-        <Skills />
         <Projects />
+        <TechStack />
+        <BuildProcess />
         <Education />
         <Certifications />
-        <Achievements />
+        <CurrentlyExploring />
+        <GitHubSection />
         <Contact />
       </div>
 
-      {/* Footer */}
+      {/* Minimal Footer */}
       <Footer />
     </main>
   );

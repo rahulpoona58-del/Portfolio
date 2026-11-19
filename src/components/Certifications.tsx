@@ -1,133 +1,107 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, Cloud, Database, Cpu, ExternalLink, BarChart3 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface Certificate {
   title: string;
   issuer: string;
-  icon: React.ReactNode;
+  category: string;
   link: string;
 }
 
+const certifications: Certificate[] = [
+  {
+    title: "Oracle Cloud Infrastructure Data Science Professional",
+    issuer: "Oracle",
+    category: "Cloud Data Science",
+    link: "https://oracle.com",
+  },
+  {
+    title: "Oracle Data Platform Foundations Associate",
+    issuer: "Oracle",
+    category: "Data Engineering",
+    link: "https://oracle.com",
+  },
+  {
+    title: "Deloitte Data Analytics Job Simulation",
+    issuer: "Deloitte",
+    category: "Analytics & Strategy",
+    link: "https://deloitte.com",
+  },
+  {
+    title: "IBM Artificial Intelligence Fundamentals",
+    issuer: "IBM",
+    category: "AI Fundamentals",
+    link: "https://ibm.com",
+  },
+  {
+    title: "AWS Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    category: "Cloud Infrastructure",
+    link: "https://aws.amazon.com",
+  },
+  {
+    title: "Google Data Analytics Professional",
+    issuer: "Google",
+    category: "Data Analysis",
+    link: "https://grow.google",
+  },
+];
+
 export default function Certifications() {
-  const certificationsData: Certificate[] = [
-    {
-      title: "Oracle Cloud Infrastructure Data Science Professional",
-      issuer: "Oracle",
-      icon: <Cloud size={22} className="text-accent-blue" />,
-      link: "https://oracle.com",
-    },
-    {
-      title: "Oracle Data Platform Foundations Associate",
-      issuer: "Oracle",
-      icon: <Database size={22} className="text-accent-cyan" />,
-      link: "https://oracle.com",
-    },
-    {
-      title: "Deloitte Data Analytics Job Simulation",
-      issuer: "Deloitte",
-      icon: <BarChart3 size={22} className="text-accent-blue" />,
-      link: "https://deloitte.com",
-    },
-    {
-      title: "IBM Artificial Intelligence Fundamentals",
-      issuer: "IBM",
-      icon: <Cpu size={22} className="text-accent-cyan" />,
-      link: "https://ibm.com",
-    },
-    {
-      title: "AWS Cloud Practitioner",
-      issuer: "Amazon Web Services (AWS)",
-      icon: <Cloud size={22} className="text-accent-blue" />,
-      link: "https://aws.amazon.com",
-    },
-    {
-      title: "Google Data Analytics Professional",
-      issuer: "Google",
-      icon: <Award size={22} className="text-accent-cyan" />,
-      link: "https://grow.google",
-    },
-  ];
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-  };
-
   return (
-    <section id="certifications" className="py-24 px-6 lg:px-12 relative overflow-hidden bg-bg-dark">
-      {/* Background glow shadow */}
-      <div className="absolute top-1/3 left-1/4 w-80 h-80 rounded-full bg-glow-radial pointer-events-none z-0" />
+    <section id="certifications" className="py-24 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
+      {/* Section Tag */}
+      <div className="flex items-center gap-2 mb-8">
+        <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-widest">[ 06 ]</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">Credentials</span>
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+      {/* Main Headline */}
+      <div className="max-w-2xl mb-14">
+        <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#F5F5F5]">
+          Certifications & Professional Credentials
+        </h2>
+        <p className="mt-4 text-sm text-[#A1A1AA] leading-relaxed">
+          Verified technical certifications across cloud infrastructure, artificial intelligence, and analytics domains.
+        </p>
+      </div>
+
+      {/* Clean Editorial List */}
+      <div className="divide-y divide-white/[0.08]">
+        {certifications.map((cert, index) => (
+          <motion.a
+            key={cert.title}
+            href={cert.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2"
+            transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" as const }}
+            className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group transition-colors hover:bg-white/[0.02] px-3 -mx-3 rounded-lg"
           >
-            Licenses & <span className="bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent">Certifications</span>
-          </motion.h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full" />
-        </div>
-
-        {/* Responsive Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
-        >
-          {certificationsData.map((cert, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              className="glass-card p-6 flex flex-col justify-between h-full group hover:shadow-glow-cyan-sm hover:border-accent-cyan/25"
-            >
-              {/* Category Icon & Issuer */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-3 rounded-full bg-white/5 group-hover:bg-white/10 transition-colors">
-                  {cert.icon}
-                </div>
-                <span className="text-xs font-semibold text-accent-cyan/70 tracking-wider">
-                  {cert.issuer}
+            <div className="flex items-baseline gap-4">
+              <span className="font-mono text-xs text-[#71717A] w-6 shrink-0">
+                0{index + 1}
+              </span>
+              <div>
+                <h3 className="font-heading text-base sm:text-lg font-semibold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors">
+                  {cert.title}
+                </h3>
+                <span className="font-mono text-xs text-[#71717A]">
+                  {cert.issuer} • {cert.category}
                 </span>
               </div>
+            </div>
 
-              {/* Title */}
-              <h3 className="text-sm sm:text-base font-bold text-white mb-6 leading-snug group-hover:text-accent-cyan transition-colors min-h-[48px] flex items-center">
-                {cert.title}
-              </h3>
-
-              {/* Action Button */}
-              <a
-                href={cert.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-white/5 border border-white/8 hover:border-accent-blue/30 text-white font-semibold text-xs transition-all duration-300 hover:bg-white/10 hover:shadow-glow-blue-sm group-hover:scale-[1.02]"
-              >
-                View Certificate
-                <ExternalLink size={12} />
-              </a>
-            </motion.div>
-          ))}
-        </motion.div>
-
+            <div className="flex items-center gap-2 font-mono text-xs text-[#A1A1AA] group-hover:text-[#F5F5F5] self-end sm:self-auto shrink-0">
+              <span className="hidden sm:inline-block">Verify</span>
+              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </div>
+          </motion.a>
+        ))}
       </div>
     </section>
   );

@@ -1,157 +1,131 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Cpu, GraduationCap, Flame, Sparkles } from "lucide-react";
+import Image from "next/image";
 
 export default function About() {
-  const whatIDo = [
-    "Build full-stack web applications using React and Node.js.",
-    "Develop AI-powered systems using Python and TensorFlow.",
-    "Create interactive data dashboards with Power BI.",
-    "Build scalable backend APIs using FastAPI.",
-  ];
+  const [imgSrc, setImgSrc] = useState("/images/rahul-profile.jpg");
 
-  const keyInterests = [
-    "Software Development",
-    "Full Stack Development",
-    "Artificial Intelligence",
-    "Data Analytics",
-    "Problem Solving",
+  const focusAreas = [
+    {
+      index: "01",
+      title: "Software Engineering",
+      desc: "Architecting clean, reliable backends, typed APIs, and scalable modular codebases.",
+    },
+    {
+      index: "02",
+      title: "Data & Analytics",
+      desc: "Transforming raw data streams into actionable pipelines, statistical summaries, and dashboards.",
+    },
+    {
+      index: "03",
+      title: "Artificial Intelligence",
+      desc: "Implementing computer vision, deep learning models, and intelligent automated workflows.",
+    },
+    {
+      index: "04",
+      title: "Full-Stack Systems",
+      desc: "Bridging performant client interfaces with robust server architectures and distributed databases.",
+    },
   ];
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 35 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-  };
 
   return (
-    <section id="about" className="py-24 px-6 lg:px-12 relative overflow-hidden bg-bg-dark">
-      {/* Background glow beam */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 rounded-full bg-glow-radial pointer-events-none z-0" />
+    <section id="about" className="py-28 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
+      {/* Section Tag */}
+      <div className="flex items-center gap-2 mb-8">
+        <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-widest">[ 01 ]</span>
+        <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">About Me</span>
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Title */}
+      {/* Editorial Statement */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6 }}
+        className="font-heading text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F5F5F5] leading-tight max-w-4xl"
+      >
+        I&apos;m a final-year Computer Science student interested in building practical software at the intersection of engineering, data, and AI.
+      </motion.h2>
+
+      {/* Two Column Layout */}
+      <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Column: Personal Narrative & Image */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          className="text-center mb-16"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-6 space-y-8"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
-            About <span className="bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent">Me</span>
-          </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full" />
+          {/* Rectangular Editorial Portrait */}
+          <div className="relative w-full max-w-md aspect-[4/3] rounded-xl overflow-hidden border border-white/[0.1] bg-[#0A0A0D] group">
+            <Image
+              src={imgSrc}
+              alt="Rahul Poona — Software Developer"
+              fill
+              sizes="(max-width: 768px) 100vw, 450px"
+              className="object-cover grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+              onError={() => setImgSrc("/profile.png")}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60" />
+            
+            {/* Technical Label Tag */}
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#050505]/85 backdrop-blur-md border border-white/[0.08]">
+              <span className="font-mono text-[10px] text-[#F5F5F5] uppercase tracking-wider font-semibold">
+                Rahul Poona
+              </span>
+              <span className="font-mono text-[10px] text-[#A1A1AA] uppercase tracking-wider">
+                Software Developer
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+            <p>
+              Currently completing my B.Tech in Computer Science Engineering with a specialization in Big Data Analytics at Parul Institute of Engineering & Technology, Parul University.
+            </p>
+            <p>
+              My approach centers around foundational engineering: writing maintainable code, designing scalable backend logic, and extracting signal from complex datasets. Whether crafting computer vision models for real-time detection or building responsive web interfaces, I prioritize clarity, performance, and real-world utility.
+            </p>
+          </div>
         </motion.div>
 
-        {/* Two-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Side: Summary & What I Do */}
-          <div className="lg:col-span-7 flex flex-col space-y-6">
-            
-            {/* Professional Summary */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUp}
-              className="glass-card p-6 sm:p-8"
-            >
-              <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Sparkles className="text-accent-cyan" size={20} />
-                Professional Summary
-              </h3>
-              <p className="text-text-secondary leading-relaxed text-sm sm:text-base">
-                Final-year Computer Science Engineering student specializing in Big Data Analytics. 
-                Passionate about AI-powered applications, scalable software engineering, and transforming 
-                complex data into actionable insights.
-              </p>
-            </motion.div>
-
-            {/* What I Do */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUp}
-              className="glass-card p-6 sm:p-8"
-            >
-              <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Cpu className="text-accent-blue" size={20} />
-                What I Do
-              </h3>
-              <ul className="space-y-4">
-                {whatIDo.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3 text-text-secondary text-sm sm:text-base">
-                    <CheckCircle2 className="text-accent-cyan shrink-0 mt-1" size={16} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+        {/* Right Column: Currently Focused On */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="lg:col-span-6 flex flex-col justify-between"
+        >
+          <div className="mb-6">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">
+              Currently Focused On
+            </span>
           </div>
 
-          {/* Right Side: Key Interests & Quick Academics */}
-          <div className="lg:col-span-5 flex flex-col space-y-6">
-            
-            {/* Key Interests Card */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUp}
-              className="glass-card p-6 sm:p-8"
-            >
-              <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Flame className="text-accent-cyan animate-pulse" size={20} />
-                Key Interests
-              </h3>
-              <div className="flex flex-wrap gap-2.5">
-                {keyInterests.map((interest, index) => (
-                  <motion.span
-                    key={index}
-                    whileHover={{ scale: 1.05, boxShadow: "0 0 12px rgba(0, 194, 255, 0.25)" }}
-                    className="px-4 py-2 text-xs font-semibold rounded-full bg-white/5 border border-white/8 text-accent-cyan cursor-default transition-colors duration-200 hover:border-accent-cyan/40"
-                  >
-                    {interest}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Academics Stats */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUp}
-              className="glass-card p-6 sm:p-8"
-            >
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <GraduationCap className="text-accent-blue" size={20} />
-                Quick Academics
-              </h3>
-              
-              <div className="grid grid-cols-3 gap-4">
-                <div className="flex flex-col">
-                  <span className="text-xs font-medium text-text-secondary uppercase tracking-wider">Status</span>
-                  <span className="text-sm sm:text-base font-bold text-white mt-1">Final Year</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-medium text-text-secondary uppercase tracking-wider">CGPA</span>
-                  <span className="text-sm sm:text-base font-bold text-accent-cyan mt-1">7.16 / 10</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-medium text-text-secondary uppercase tracking-wider">Graduation</span>
-                  <span className="text-sm sm:text-base font-bold text-white mt-1">2027</span>
+          <div className="divide-y divide-white/[0.08]">
+            {focusAreas.map((area) => (
+              <div key={area.index} className="py-6 group">
+                <div className="flex items-start gap-4">
+                  <span className="font-mono text-xs text-[#38BDF8] pt-1">
+                    {area.index}
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="font-heading text-lg sm:text-xl font-semibold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors">
+                      {area.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                      {area.desc}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            ))}
           </div>
-
-        </div>
+        </motion.div>
       </div>
     </section>
   );

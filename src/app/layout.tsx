@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import CustomCursor from "@/components/CustomCursor";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,43 +15,43 @@ const inter = Inter({
   display: "swap",
 });
 
-const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800"],
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Rahul Poona | AI & Data Analytics Developer Portfolio",
+  title: "Rahul Poona — Software Developer | Data | AI",
   description:
-    "Professional portfolio of Rahul Poona, an AI & Data Analytics Developer. Specializing in machine learning models, big data analytics dashboards, and scalable full-stack applications.",
+    "Final-year Computer Science student building real-world software, data-driven products, and intelligent systems.",
   keywords: [
     "Rahul Poona",
-    "AI Developer Portfolio",
-    "Data Analytics Portfolio",
+    "Software Developer",
+    "Data Analytics",
+    "Artificial Intelligence",
     "Full Stack Developer",
-    "Next.js Portfolio",
-    "React Developer India",
-    "Big Data Analytics",
-    "Power BI Specialist",
-    "TensorFlow OpenCV",
+    "Next.js",
+    "FastAPI",
+    "Python",
+    "Computer Science",
+    "Parul University",
   ],
-  authors: [{ name: "Rahul Poona", url: "https://github.com" }],
+  authors: [{ name: "Rahul Poona", url: "https://github.com/rahulpoona58-del" }],
   openGraph: {
-    title: "Rahul Poona | AI & Data Analytics Developer",
+    title: "Rahul Poona — Software Developer | Data | AI",
     description:
-      "Building AI-powered applications, data-driven dashboards, and scalable software solutions.",
+      "Final-year Computer Science student building real-world software, data-driven products, and intelligent systems.",
     url: "https://rahulpoona.vercel.app",
-    siteName: "Rahul Poona Portfolio",
+    siteName: "Rahul Poona",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul Poona | AI & Data Analytics Developer",
+    title: "Rahul Poona — Software Developer | Data | AI",
     description:
-      "Building AI-powered applications, data-driven dashboards, and scalable software solutions.",
+      "Final-year Computer Science student building real-world software, data-driven products, and intelligent systems.",
   },
 };
 
@@ -56,9 +63,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} h-full scroll-smooth antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans selection:bg-accent-cyan/30 selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-[#050505] text-[#F5F5F5] selection:bg-[#38BDF8]/20 selection:text-[#38BDF8]">
+        <CustomCursor />
         {children}
       </body>
     </html>
