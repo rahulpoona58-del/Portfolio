@@ -22,26 +22,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rahul Poona — Software Developer | Data | AI",
+  title: "Rahul Poona — Software Developer | Data Analytics",
   description:
-    "Final-year Computer Science student building real-world software, data-driven products, and intelligent systems.",
+    "Final-year B.Tech Computer Science Engineering student with hands-on experience in software development, backend API development, data analytics, and machine learning.",
   keywords: [
     "Rahul Poona",
     "Software Developer",
     "Data Analytics",
-    "Artificial Intelligence",
-    "Full Stack Developer",
-    "Next.js",
-    "FastAPI",
+    "B.Tech CSE",
     "Python",
-    "Computer Science",
+    "Java",
+    "SQL",
+    "FastAPI",
+    "Flask",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "TensorFlow",
+    "PostgreSQL",
+    "MySQL",
     "Parul University",
   ],
   authors: [{ name: "Rahul Poona", url: "https://github.com/rahulpoona58-del" }],
   openGraph: {
-    title: "Rahul Poona — Software Developer | Data | AI",
+    title: "Rahul Poona — Software Developer | Data Analytics",
     description:
-      "Final-year Computer Science student building real-world software, data-driven products, and intelligent systems.",
+      "Final-year B.Tech Computer Science Engineering student with hands-on experience in software development, backend API development, data analytics, and machine learning.",
     url: "https://rahulpoona.vercel.app",
     siteName: "Rahul Poona",
     locale: "en_US",
@@ -49,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul Poona — Software Developer | Data | AI",
+    title: "Rahul Poona — Software Developer | Data Analytics",
     description:
-      "Final-year Computer Science student building real-world software, data-driven products, and intelligent systems.",
+      "Final-year B.Tech Computer Science Engineering student with hands-on experience in software development, backend API development, data analytics, and machine learning.",
   },
 };
 

@@ -6,7 +6,7 @@ import TechStack from "@/components/TechStack";
 import BuildProcess from "@/components/BuildProcess";
 import Education from "@/components/Education";
 import Certifications from "@/components/Certifications";
-import CurrentlyExploring from "@/components/CurrentlyExploring";
+import Achievements from "@/components/Achievements";
 import GitHubSection from "@/components/GitHubSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -26,7 +26,7 @@ export default function Home() {
         <BuildProcess />
         <Education />
         <Certifications />
-        <CurrentlyExploring />
+        <Achievements />
         <GitHubSection />
         <Contact />
       </div>

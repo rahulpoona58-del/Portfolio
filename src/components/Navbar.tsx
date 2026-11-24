@@ -4,15 +4,17 @@ import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { name: "Work", href: "#work" },
   { name: "About", href: "#about" },
-  { name: "Stack", href: "#stack" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
   { name: "Process", href: "#process" },
   { name: "Education", href: "#education" },
+  { name: "Certifications", href: "#certifications" },
+  { name: "Achievements", href: "#achievements" },
   { name: "Contact", href: "#contact" },
 ];
 
-const GithubIcon = ({ size = 17 }: { size?: number }) => (
+const GithubIcon = ({ size = 16 }: { size?: number }) => (
   <svg
     width={size}
     height={size}
@@ -29,7 +31,7 @@ const GithubIcon = ({ size = 17 }: { size?: number }) => (
   </svg>
 );
 
-const LinkedinIcon = ({ size = 17 }: { size?: number }) => (
+const LinkedinIcon = ({ size = 15 }: { size?: number }) => (
   <svg
     width={size}
     height={size}
@@ -42,14 +44,14 @@ const LinkedinIcon = ({ size = 17 }: { size?: number }) => (
     className="transition-transform group-hover:scale-110"
   >
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
+    <rect x="2" y="9" width="4" height="12" />
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("work");
+  const [activeSection, setActiveSection] = useState("about");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function Navbar() {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 140 && rect.bottom >= 140) {
+          if (rect.top <= 160 && rect.bottom >= 160) {
             current = section;
             break;
           }
@@ -90,8 +92,8 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-[#050505]/80 backdrop-blur-md border-b border-white/[0.06]"
-            : "py-6 bg-transparent border-b border-transparent"
+            ? "py-3 bg-[#050505]/85 backdrop-blur-md border-b border-white/[0.06]"
+            : "py-5 sm:py-6 bg-transparent border-b border-transparent"
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 sm:px-8 flex items-center justify-between">
@@ -111,7 +113,7 @@ export default function Navbar() {
           </a>
 
           {/* Center Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#0A0A0D]/70 border border-white/[0.08] px-3 py-1.5 rounded-full backdrop-blur-sm">
+          <nav className="hidden lg:flex items-center gap-1 bg-[#0A0A0D]/75 border border-white/[0.08] px-3 py-1.5 rounded-full backdrop-blur-sm">
             {navLinks.map((link) => {
               const id = link.href.substring(1);
               const isActive = activeSection === id;
@@ -123,7 +125,7 @@ export default function Navbar() {
                     e.preventDefault();
                     handleLinkClick(link.href);
                   }}
-                  className={`relative px-3.5 py-1 text-xs font-medium rounded-full transition-colors duration-200 ${
+                  className={`relative px-3 py-1 text-xs font-medium rounded-full transition-colors duration-200 ${
                     isActive
                       ? "text-[#F5F5F5] font-semibold"
                       : "text-[#A1A1AA] hover:text-[#F5F5F5]"
@@ -139,7 +141,17 @@ export default function Navbar() {
           </nav>
 
           {/* Right Controls */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5">
+            <a
+              href="https://www.linkedin.com/in/rahul-poona-438a24344/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-2 rounded-lg text-[#A1A1AA] hover:text-[#38BDF8] hover:bg-white/[0.05] transition-all"
+              aria-label="LinkedIn Profile"
+            >
+              <LinkedinIcon size={15} />
+            </a>
+
             <a
               href="https://github.com/rahulpoona58-del"
               target="_blank"
@@ -147,23 +159,15 @@ export default function Navbar() {
               className="group p-2 rounded-lg text-[#A1A1AA] hover:text-[#F5F5F5] hover:bg-white/[0.05] transition-all"
               aria-label="GitHub Profile"
             >
-              <GithubIcon />
-            </a>
-
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group p-2 rounded-lg text-[#A1A1AA] hover:text-[#38BDF8] hover:bg-white/[0.05] transition-all"
-              aria-label="LinkedIn Profile"
-            >
-              <LinkedinIcon />
+              <GithubIcon size={15} />
             </a>
 
             <a
               href="/Rahul-Poona-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               download="Rahul-Poona-Resume.pdf"
-              className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg border border-white/[0.12] bg-white/[0.03] text-[#F5F5F5] hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/5 hover:text-[#38BDF8] transition-all"
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-lg border border-white/[0.12] bg-white/[0.03] text-[#F5F5F5] hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/5 hover:text-[#38BDF8] transition-all"
             >
               <span>Resume</span>
               <ArrowUpRight size={13} className="opacity-70" />
@@ -171,9 +175,11 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-2 sm:hidden">
             <a
               href="/Rahul-Poona-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               download="Rahul-Poona-Resume.pdf"
               className="text-xs px-2.5 py-1 rounded border border-white/10 text-[#A1A1AA]"
             >
@@ -192,11 +198,11 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl flex flex-col justify-center px-8 transition-all duration-300 lg:hidden ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex flex-col space-y-6 max-w-xs">
+        <div className="flex flex-col space-y-4 max-w-xs">
           <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">
             Navigation
           </span>
@@ -208,30 +214,38 @@ export default function Navbar() {
                 e.preventDefault();
                 handleLinkClick(link.href);
               }}
-              className="font-heading text-2xl font-bold text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
+              className="font-heading text-lg font-bold text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
             >
               {link.name}
             </a>
           ))}
 
-          <div className="pt-6 border-t border-white/[0.08] flex items-center gap-5">
+          <div className="pt-5 border-t border-white/[0.08] flex flex-col gap-2.5">
+            <a
+              href="https://www.linkedin.com/in/rahul-poona-438a24344/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-xs text-[#A1A1AA] hover:text-[#38BDF8]"
+            >
+              <LinkedinIcon size={16} />
+              <span>LinkedIn Profile</span>
+            </a>
             <a
               href="https://github.com/rahulpoona58-del"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs text-[#A1A1AA] hover:text-white"
             >
-              <GithubIcon size={18} />
-              <span>GitHub</span>
+              <GithubIcon size={16} />
+              <span>@rahulpoona58-del on GitHub</span>
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://leetcode.com/u/RahulPoona_08/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs text-[#A1A1AA] hover:text-[#38BDF8]"
             >
-              <LinkedinIcon size={18} />
-              <span>LinkedIn</span>
+              <span>&gt; LeetCode (300+ Solved)</span>
             </a>
           </div>
         </div>

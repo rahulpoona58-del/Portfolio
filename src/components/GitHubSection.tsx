@@ -5,9 +5,9 @@ import { ArrowUpRight, Terminal } from "lucide-react";
 
 export default function GitHubSection() {
   return (
-    <section className="py-24 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
+    <section className="py-20 sm:py-24 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
       {/* Section Tag */}
-      <div className="flex items-center gap-2 mb-8">
+      <div className="flex items-center gap-2 mb-7">
         <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-widest">[ 08 ]</span>
         <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">Open Source</span>
       </div>
@@ -19,7 +19,7 @@ export default function GitHubSection() {
             Code on GitHub
           </h2>
           <p className="text-sm text-[#A1A1AA] leading-relaxed">
-            Exploratory scripts, full-stack prototypes, machine learning experiments, and project repositories hosted openly under my personal handle.
+            Project repositories, algorithmic implementations, and exploratory data scripts hosted under my personal GitHub profile.
           </p>
 
           <div className="pt-2">
@@ -37,14 +37,14 @@ export default function GitHubSection() {
 
         {/* Right Column: Terminal View */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-6 rounded-xl border border-white/[0.08] bg-[#0A0A0D] p-5 font-mono text-xs shadow-2xl"
+          transition={{ duration: 0.5, ease: "easeOut" as const }}
+          className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#0A0A0D] p-5 font-mono text-xs shadow-xl"
         >
           {/* Terminal Title Bar */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/[0.06] mb-4 text-[#71717A]">
+          <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.06] mb-4 text-[#71717A]">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
               <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
@@ -63,16 +63,19 @@ export default function GitHubSection() {
               {">"} Developer: <span className="text-[#38BDF8]">Rahul Poona</span>
             </p>
             <p>
-              {">"} Affiliation: Parul University (CS Engineering)
+              {">"} Affiliation: Parul University, Vadodara
             </p>
             <p>
-              {">"} Primary Stack: Python • Next.js • FastAPI • TypeScript
+              {">"} Program: B.Tech in Computer Science Engineering &apos;27
             </p>
             <p>
-              {">"} Repositories: Child Detection System • Pilgrimage Monitor • Spotify Analyzer
+              {">"} Key Projects: Vendor Data Quality &amp; Trust Analytics &bull; Global Pandemic Intelligence System
+            </p>
+            <p>
+              {">"} Accomplishment: 300+ Coding Problems Solved (DSA &amp; SQL)
             </p>
             <p className="pt-2 text-[11px] text-[#71717A]">
-              [Status: Ready for technical collaboration]
+              [Status: Open to software &amp; data engineering opportunities]
             </p>
           </div>
         </motion.div>

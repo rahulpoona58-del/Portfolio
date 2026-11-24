@@ -1,106 +1,107 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { CheckCircle2, ArrowUpRight } from "lucide-react";
 
 interface Certificate {
+  index: string;
   title: string;
   issuer: string;
   category: string;
-  link: string;
+  verificationUrl?: string; // Optional: Only populated when an official verified link is provided
 }
 
-const certifications: Certificate[] = [
+const verifiedCertifications: Certificate[] = [
   {
-    title: "Oracle Cloud Infrastructure Data Science Professional",
-    issuer: "Oracle",
-    category: "Cloud Data Science",
-    link: "https://oracle.com",
+    index: "01",
+    title: "Computer Networks",
+    issuer: "NPTEL",
+    category: "Systems & Networking",
   },
   {
-    title: "Oracle Data Platform Foundations Associate",
-    issuer: "Oracle",
-    category: "Data Engineering",
-    link: "https://oracle.com",
-  },
-  {
-    title: "Deloitte Data Analytics Job Simulation",
-    issuer: "Deloitte",
-    category: "Analytics & Strategy",
-    link: "https://deloitte.com",
-  },
-  {
-    title: "IBM Artificial Intelligence Fundamentals",
-    issuer: "IBM",
-    category: "AI Fundamentals",
-    link: "https://ibm.com",
-  },
-  {
-    title: "AWS Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    category: "Cloud Infrastructure",
-    link: "https://aws.amazon.com",
-  },
-  {
-    title: "Google Data Analytics Professional",
-    issuer: "Google",
-    category: "Data Analysis",
-    link: "https://grow.google",
+    index: "02",
+    title: "Internet of Things (IoT)",
+    issuer: "NPTEL",
+    category: "Connected Systems & Telemetry",
   },
 ];
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-24 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08]">
+    <section id="certifications" className="py-20 sm:py-24 px-6 sm:px-8 max-w-6xl mx-auto w-full border-t border-white/[0.08] scroll-mt-24">
       {/* Section Tag */}
-      <div className="flex items-center gap-2 mb-8">
+      <div className="flex items-center gap-2 mb-7">
         <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-widest">[ 06 ]</span>
         <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">Credentials</span>
       </div>
 
       {/* Main Headline */}
-      <div className="max-w-2xl mb-14">
+      <div className="max-w-2xl mb-12">
         <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#F5F5F5]">
-          Certifications & Professional Credentials
+          Certifications
         </h2>
         <p className="mt-4 text-sm text-[#A1A1AA] leading-relaxed">
-          Verified technical certifications across cloud infrastructure, artificial intelligence, and analytics domains.
+          Completed national curriculum technical certifications through NPTEL.
         </p>
       </div>
 
-      {/* Clean Editorial List */}
-      <div className="divide-y divide-white/[0.08]">
-        {certifications.map((cert, index) => (
-          <motion.a
+      {/* Verified Certification Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {verifiedCertifications.map((cert, index) => (
+          <motion.div
             key={cert.title}
-            href={cert.link}
-            target="_blank"
-            rel="noopener noreferrer"
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" as const }}
-            className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group transition-colors hover:bg-white/[0.02] px-3 -mx-3 rounded-lg"
+            transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" as const }}
+            className="p-6 rounded-2xl border border-white/[0.08] bg-[#0A0A0D] flex flex-col justify-between hover:border-white/[0.18] transition-all group"
           >
-            <div className="flex items-baseline gap-4">
-              <span className="font-mono text-xs text-[#71717A] w-6 shrink-0">
-                0{index + 1}
-              </span>
-              <div>
-                <h3 className="font-heading text-base sm:text-lg font-semibold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors">
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-4">
+                <span className="font-mono text-xs text-[#38BDF8] font-semibold">
+                  {cert.index}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-[11px] font-mono">
+                  <CheckCircle2 size={12} />
+                  <span>Verified NPTEL</span>
+                </span>
+              </div>
+
+              <div className="space-y-1 mb-6">
+                <span className="font-mono text-xs text-[#71717A] uppercase tracking-wider block">
+                  Issuer: {cert.issuer}
+                </span>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors">
                   {cert.title}
                 </h3>
-                <span className="font-mono text-xs text-[#71717A]">
-                  {cert.issuer} • {cert.category}
+                <span className="font-mono text-xs text-[#A1A1AA] block pt-1">
+                  Domain: {cert.category}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs text-[#A1A1AA] group-hover:text-[#F5F5F5] self-end sm:self-auto shrink-0">
-              <span className="hidden sm:inline-block">Verify</span>
-              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
+              {cert.verificationUrl ? (
+                <a
+                  href={cert.verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
+                >
+                  <span>View Certificate</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              ) : (
+                /* Graceful Placeholder Button until URL is provided */
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#71717A] cursor-default">
+                  <span>View Certificate</span>
+                  <span className="text-[10px] text-[#71717A] border border-white/[0.06] px-2 py-0.5 rounded">
+                    Credential on file
+                  </span>
+                </span>
+              )}
             </div>
-          </motion.a>
+          </motion.div>
         ))}
       </div>
     </section>
