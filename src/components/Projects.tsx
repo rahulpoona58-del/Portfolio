@@ -77,6 +77,45 @@ const featuredProjects: Project[] = [
   },
 ];
 
+interface OtherProject {
+  id: string;
+  title: string;
+  description: string;
+  techStack: string[];
+  codeLink: string;
+}
+
+const otherProjects: OtherProject[] = [
+  {
+    id: "smart-traffic",
+    title: "Smart Traffic Congestion Analytics",
+    description: "A traffic analytics project focused on congestion monitoring and prediction.",
+    techStack: ["Python", "Flask", "PostgreSQL", "LSTM", "OpenCV"],
+    codeLink: "https://github.com/rahulpoona58-del/smart-traffic-congestion-analytics",
+  },
+  {
+    id: "smart-emergency",
+    title: "Smart Emergency Response Optimizer",
+    description: "An emergency response planning project focused on routing and incident coordination.",
+    techStack: ["FastAPI", "Python", "Next.js", "PostgreSQL", "Tailwind CSS"],
+    codeLink: "https://github.com/rahulpoona58-del/Smart-Emergency-Response-Optimizer",
+  },
+  {
+    id: "smart-pilgrimage",
+    title: "Smart Pilgrimage Environmental Monitoring System",
+    description: "An environmental monitoring and compliance project for pilgrimage routes.",
+    techStack: ["FastAPI", "Python", "Next.js", "PostgreSQL", "Docker"],
+    codeLink: "https://github.com/rahulpoona58-del/Smart-Pilgrimage-Environmental-Monitoring-System",
+  },
+  {
+    id: "netflix-clone",
+    title: "Netflix Landing Page Clone",
+    description: "A responsive Netflix-inspired landing page built with HTML, CSS, and JavaScript.",
+    techStack: ["HTML5", "CSS3", "JavaScript"],
+    codeLink: "https://github.com/rahulpoona58-del/Netflix_Clone",
+  },
+];
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -281,6 +320,80 @@ export default function Projects() {
         {featuredProjects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}
+      </div>
+
+      {/* Compact Other Projects Section */}
+      <div className="mt-16 sm:mt-20 pt-12 border-t border-white/[0.08]">
+        <div className="max-w-2xl mb-8">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="font-mono text-xs text-[#38BDF8] uppercase tracking-wider">{"//"} Additional Repositories</span>
+          </div>
+          <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5]">
+            Other Projects
+          </h3>
+          <p className="mt-2 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+            Exploratory applications, routing optimization tools, monitoring systems, and frontend implementations.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {otherProjects.map((p) => (
+            <div
+              key={p.id}
+              className="p-5 sm:p-6 rounded-xl border border-white/[0.08] bg-[#0A0A0D] flex flex-col justify-between hover:border-white/[0.18] transition-all group"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-3.5">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#71717A] flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
+                    Open Source
+                  </span>
+                  <a
+                    href={p.codeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${p.title} repository on GitHub`}
+                    className="p-1 rounded text-[#71717A] hover:text-[#38BDF8] hover:bg-white/[0.04] transition-colors"
+                  >
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+
+                <h4 className="font-heading text-base sm:text-lg font-bold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors">
+                  {p.title}
+                </h4>
+
+                <p className="mt-2 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                  {p.description}
+                </p>
+              </div>
+
+              <div className="mt-5 pt-3.5 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {p.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 text-[11px] font-mono rounded bg-white/[0.03] border border-white/[0.07] text-[#D4D4D8]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={p.codeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F5F5F5] hover:text-[#38BDF8] whitespace-nowrap transition-colors"
+                >
+                  <GithubIcon size={13} />
+                  <span>Repo</span>
+                  <ArrowUpRight size={12} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
