@@ -114,11 +114,11 @@ export default function Hero() {
             {!imgError ? (
               <Image
                 src="/images/rahul-profile.jpg"
-                alt="Rahul Poona portrait"
+                alt="Rahul Poona — Professional Profile Photo"
                 fill
                 priority
                 sizes="(max-width: 640px) 260px, (max-width: 1024px) 300px, 320px"
-                className="object-cover grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                className="object-cover object-center contrast-[1.02] group-hover:scale-105 transition-all duration-700 ease-out"
                 onError={() => setImgError(true)}
               />
             ) : (
