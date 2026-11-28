@@ -45,25 +45,25 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "web-technologies",
     number: "02",
-    category: "Web Technologies",
-    label: "02 — WEB TECHNOLOGIES",
-    summary: "Core markup, styling, and client-side standards for accessible and responsive interfaces.",
+    category: "Web & Frontend",
+    label: "02 — WEB & FRONTEND",
+    summary: "Semantic markup, styling standards, and responsive interfaces for modern web applications.",
     skills: [
       {
-        name: "HTML",
-        description: "Semantic document structure and standard web elements",
+        name: "HTML5",
+        description: "Semantic document structure, accessibility standards, and modern web elements",
       },
       {
-        name: "CSS",
-        description: "Responsive layouts, styling rules, flexbox, and grid systems",
+        name: "CSS3",
+        description: "Responsive layouts, Flexbox, CSS Grid, custom properties, and UI transitions",
       },
       {
-        name: "JavaScript",
-        description: "Dynamic DOM manipulation and client-side user experience",
+        name: "Responsive Design",
+        description: "Mobile-first layouts, adaptive viewports, and consistent cross-device rendering",
       },
       {
-        name: "TypeScript",
-        description: "Type-safe client-side application logic and interface contracts",
+        name: "REST Client Integration",
+        description: "Connecting user interfaces to backend APIs with asynchronous data handling",
       },
     ],
   },
@@ -127,6 +127,14 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "NumPy",
         description: "Numerical computing with Python and multi-dimensional array operations",
+      },
+      {
+        name: "Matplotlib",
+        description: "Programmatic 2D data visualization and analytical chart generation",
+      },
+      {
+        name: "Seaborn",
+        description: "Statistical data visualization and multivariate distribution plotting",
       },
       {
         name: "Scikit-learn",

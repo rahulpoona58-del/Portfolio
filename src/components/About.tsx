@@ -34,7 +34,7 @@ export default function About() {
         <span className="font-mono text-xs uppercase tracking-widest text-[#71717A]">About</span>
       </div>
 
-      {/* Editorial Headline Statement from Resume Summary */}
+      {/* Editorial Headline Statement */}
       <motion.h2
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -42,7 +42,7 @@ export default function About() {
         transition={{ duration: 0.55, ease: "easeOut" }}
         className="font-heading text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F5F5F5] leading-tight max-w-4xl"
       >
-        Final-year B.Tech Computer Science Engineering student with hands-on experience in software development, backend API development, data analytics, and machine learning.
+        Building reliable data-driven systems, scalable backend architectures, and practical machine learning solutions.
       </motion.h2>
 
       {/* Two Column Layout: Narrative & Focus Areas */}
@@ -60,10 +60,10 @@ export default function About() {
               Currently pursuing my B.Tech in Computer Science Engineering at Parul University, Vadodara (2023 &ndash; 2027) with a current CGPA of 7.24 / 10.
             </p>
             <p>
-              Proficient in Python, Java, SQL, Flask, FastAPI, Pandas, NumPy, and Scikit-learn, with experience developing practical data-driven applications and solving real-world technical problems.
+              With a strong foundation in Python, Java, SQL, Flask, FastAPI, Pandas, NumPy, and Scikit-learn, I focus on engineering backend systems, automated data validation pipelines, and analytical tools that solve real-world problems.
             </p>
             <p>
-              My approach emphasizes core computer science principles: solid algorithmic problem solving (300+ problems solved), clean relational database schema design, robust RESTful APIs, and verifiable data quality workflows.
+              My engineering methodology prioritizes core computer science fundamentals: algorithmic problem solving (300+ problems solved across DSA and SQL), structured relational database schema design, clean RESTful APIs, and verifiable data quality workflows.
             </p>
           </div>
         </motion.div>

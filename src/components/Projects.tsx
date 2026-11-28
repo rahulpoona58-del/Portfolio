@@ -32,6 +32,7 @@ interface Project {
   highlights: string[];
   techStack: string[];
   codeLink: string;
+  statusNote: string;
   liveLink?: string;
 }
 
@@ -40,37 +41,39 @@ const featuredProjects: Project[] = [
     id: "vendor-data-quality",
     number: "01",
     title: "Vendor Data Quality & Trust Analytics Platform",
-    tagline: "Data Integrity & Verification Engine",
-    category: "Backend & Data Analytics",
+    tagline: "Automated Data Validation & Risk Assessment Engine",
+    category: "Backend & Data Engineering",
     description:
-      "A vendor data quality platform covering completeness, validity, consistency, uniqueness, timeliness, and referential integrity with anomaly detection and trust scoring.",
+      "Enterprise procurement workflows often suffer from inconsistent supplier records, unverified tax identifiers, and duplicate profiles that introduce compliance and financial risks. This platform automates end-to-end data quality scoring across seven dimensions, flags compliance anomalies, and generates reliable vendor trust indices.",
     image: "/images/projects/vendor-data-quality.png",
     highlights: [
-      "Built a vendor data quality platform covering completeness, validity, consistency, uniqueness, timeliness, and referential integrity.",
-      "Implemented data cleaning, validation, anomaly detection, statistical analysis, reporting, and trust/risk analysis.",
-      "Developed modular Flask backend architecture with structured SQL and PostgreSQL queries.",
-      "Applied Scikit-learn and Pandas for automated quality profiling and predictive risk models.",
+      "Engineered a 7-dimension Data Quality Scoring (DQS) engine evaluating completeness, validity, consistency, uniqueness, timeliness, accuracy, and referential integrity.",
+      "Implemented automated regex verification pipelines for Indian GSTIN (15-character) and PAN (10-character) enterprise identifiers with format checksums.",
+      "Developed anomaly and duplicate detection models using Scikit-learn and Pandas to isolate pricing outliers, suspicious transactions, and fragmented vendor records.",
+      "Designed a modular Flask backend paired with structured relational schemas in PostgreSQL to handle batch ingestion, automated profiling runs, and REST API delivery.",
     ],
-    techStack: ["Flask", "Python", "SQL", "Scikit-learn", "Pandas", "PostgreSQL"],
-    codeLink: "https://github.com/rahulpoona58-del",
+    techStack: ["Python", "Flask", "PostgreSQL", "Scikit-learn", "Pandas", "NumPy", "REST APIs"],
+    codeLink: "https://github.com/rahulpoona58-del/vendor-data",
+    statusNote: "GitHub Repository",
   },
   {
     id: "global-pandemic",
     number: "02",
     title: "Global Pandemic Intelligence System",
-    tagline: "Public-Health Analytics & Predictive Forecasting",
+    tagline: "Epidemiological Data Ingestion & Predictive Forecasting",
     category: "Data Analytics & Predictive Modeling",
     description:
-      "A public-health analytics platform for epidemiological monitoring, outbreak progression tracking, trend analysis, forecasting, and geographic insights.",
+      "Public health monitoring requires continuous tracking of epidemiological metrics across fragmented data sources to understand transmission dynamics and evaluate interventions. This system consolidates international health data through automated ingestion pipelines and provides multi-horizon infection forecasts using time-series neural networks.",
     image: "/images/projects/global-pandemic.png",
     highlights: [
-      "Built a public-health analytics platform for epidemiological monitoring, trend analysis, forecasting, and geographic insights.",
-      "Implemented REST APIs and data-processing workflows for ingestion, cleaning, validation, analytics, and forecasting.",
-      "Engineered high-performance FastAPI endpoints with structured PostgreSQL data models.",
-      "Utilized TensorFlow and Python analytical pipelines for predictive forecasting and epidemiological trends.",
+      "Engineered automated data ingestion and ETL workflows pulling global metrics from WHO and OWID repositories, handling missing values, temporal deduplication, and schema normalization.",
+      "Built high-performance asynchronous REST API services with FastAPI and Pydantic validation for low-latency spatio-temporal data queries.",
+      "Developed time-series predictive models using TensorFlow and Python to forecast 7-day and 14-day infection trends, transmission velocity, and mortality patterns.",
+      "Structured PostgreSQL relational database models optimized with composite indexes for multi-country comparisons and temporal aggregations.",
     ],
-    techStack: ["Python", "FastAPI", "TensorFlow", "PostgreSQL", "REST APIs"],
-    codeLink: "https://github.com/rahulpoona58-del",
+    techStack: ["Python", "FastAPI", "TensorFlow", "PostgreSQL", "Pandas", "NumPy", "REST APIs"],
+    codeLink: "https://github.com/rahulpoona58-del/global-pandemic-intelligence-system",
+    statusNote: "GitHub Repository",
   },
 ];
 
@@ -149,10 +152,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <div className="absolute top-3 left-3 font-mono text-[10px] text-[#F5F5F5] bg-[#050505]/85 backdrop-blur-md px-2.5 py-1 rounded border border-white/[0.1]">
               PROJECT // {project.number}
             </div>
-
-            <div className="absolute bottom-3 right-3 font-mono text-[10px] text-[#38BDF8] bg-[#050505]/90 backdrop-blur-md px-2.5 py-1 rounded border border-[#38BDF8]/20">
-              VERIFIED RESUME PROJECT
-            </div>
           </div>
 
           {/* Details Column */}
@@ -222,7 +221,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
 
             {/* Links Strip */}
-            <div className="pt-4 border-t border-white/[0.06] flex items-center gap-4">
+            <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4">
               <a
                 href={project.codeLink}
                 target="_blank"
@@ -230,9 +229,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/[0.12] bg-white/[0.03] text-[#F5F5F5] font-mono text-xs hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/5 hover:text-[#38BDF8] transition-all"
               >
                 <GithubIcon size={14} />
-                <span>Source Code</span>
+                <span>View Repository</span>
                 <ArrowUpRight size={13} />
               </a>
+
+              <span className="font-mono text-[11px] text-[#71717A] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
+                {project.statusNote}
+              </span>
 
               {project.liveLink && (
                 <a
