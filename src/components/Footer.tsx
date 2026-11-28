@@ -78,7 +78,7 @@ export default function Footer() {
 
       <div className="border-t border-white/[0.04] pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-[#71717A]">
         <span>&copy; {new Date().getFullYear()} Rahul Poona. All rights reserved.</span>
-        <span>Designed &amp; Built with TypeScript &bull; Production Ready</span>
+        <span>Designed &amp; Built with Next.js &amp; TypeScript</span>
       </div>
     </footer>
   );

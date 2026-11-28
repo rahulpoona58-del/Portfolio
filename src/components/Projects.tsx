@@ -272,7 +272,7 @@ export default function Projects() {
           Projects
         </h2>
         <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-          Production-grade applications and data platforms built with Python, Flask, FastAPI, PostgreSQL, and machine learning models.
+          Applied software projects and analytical systems developed with Python, Flask, FastAPI, PostgreSQL, and machine learning models.
         </p>
       </div>
 
