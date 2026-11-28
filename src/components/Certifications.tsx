@@ -8,22 +8,29 @@ interface Certificate {
   title: string;
   issuer: string;
   category: string;
-  verificationUrl?: string; // Optional: Only populated when an official verified link is provided
+  session: string;
+  score: string;
+  verificationUrl: string;
 }
 
 const verifiedCertifications: Certificate[] = [
   {
     index: "01",
-    title: "Computer Networks",
+    title: "Computer Networks and Internet Protocol",
     issuer: "NPTEL",
     category: "Systems & Networking",
+    session: "Jan — Apr 2025",
+    score: "Score: 55%",
     verificationUrl: "/certificates/nptel-computer-networks.pdf",
   },
   {
     index: "02",
-    title: "Internet of Things (IoT)",
+    title: "Introduction to Internet of Things",
     issuer: "NPTEL",
     category: "Connected Systems & Telemetry",
+    session: "Jul — Oct 2024",
+    score: "Score: 71% (Elite)",
+    verificationUrl: "/certificates/nptel-iot.pdf",
   },
 ];
 
@@ -78,29 +85,33 @@ export default function Certifications() {
                 <span className="font-mono text-xs text-[#A1A1AA] block pt-1">
                   Domain: {cert.category}
                 </span>
+
+                {/* Score & Session Metadata */}
+                <div className="pt-3 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                  <span className="px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-[#F5F5F5]">
+                    {cert.score}
+                  </span>
+                  <span className="text-[#71717A]">
+                    {cert.session}
+                  </span>
+                </div>
               </div>
             </div>
 
             <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-              {cert.verificationUrl ? (
-                <a
-                  href={cert.verificationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
-                >
-                  <span>View Certificate</span>
-                  <ArrowUpRight size={13} />
-                </a>
-              ) : (
-                /* Graceful Placeholder Button until URL is provided */
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#71717A] cursor-default">
-                  <span>View Certificate</span>
-                  <span className="text-[10px] text-[#71717A] border border-white/[0.06] px-2 py-0.5 rounded">
-                    Credential on file
-                  </span>
-                </span>
-              )}
+              <a
+                href={cert.verificationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#F5F5F5] hover:text-[#38BDF8] transition-colors"
+              >
+                <span>View Certificate</span>
+                <ArrowUpRight size={13} />
+              </a>
+
+              <span className="font-mono text-[10px] text-[#71717A] border border-white/[0.06] px-2 py-0.5 rounded">
+                Official PDF
+              </span>
             </div>
           </motion.div>
         ))}
