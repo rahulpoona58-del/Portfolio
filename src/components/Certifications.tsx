@@ -17,6 +17,7 @@ const verifiedCertifications: Certificate[] = [
     title: "Computer Networks",
     issuer: "NPTEL",
     category: "Systems & Networking",
+    verificationUrl: "/certificates/nptel-computer-networks.pdf",
   },
   {
     index: "02",
