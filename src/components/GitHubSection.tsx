@@ -72,7 +72,7 @@ export default function GitHubSection() {
               {">"} Key Projects: Vendor Data Quality &amp; Trust Analytics &bull; Global Pandemic Intelligence System
             </p>
             <p>
-              {">"} Accomplishment: 300+ Coding Problems Solved (DSA &amp; SQL)
+              {">"} Accomplishment: 300+ Coding Problems Solved (DSA &amp; SQL across online platforms)
             </p>
             <p className="pt-2 text-[11px] text-[#71717A]">
               [Status: Open to software &amp; data engineering opportunities]

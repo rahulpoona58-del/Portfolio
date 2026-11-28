@@ -57,7 +57,7 @@ export default function Achievements() {
               </h3>
 
               <p className="text-sm text-[#A1A1AA] leading-relaxed max-w-2xl">
-                Solved 300+ coding problems across multiple online programming platforms, covering foundational data structures, algorithmic problem solving, and complex relational SQL querying.
+                Solved 300+ coding problems across multiple online programming platforms, covering Data Structures, Algorithms, and SQL.
               </p>
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function Achievements() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#38BDF8] text-[#050505] font-mono text-xs font-semibold hover:bg-white transition-all shadow-[0_0_15px_rgba(56,189,248,0.2)]"
             >
-              <span>View LeetCode Profile</span>
+              <span>LeetCode Profile</span>
               <ArrowUpRight size={14} />
             </a>
           </div>

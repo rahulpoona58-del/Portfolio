@@ -169,7 +169,7 @@ export default function Hero() {
               className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
             >
               <span className="text-[#38BDF8] font-bold">&gt;</span>
-              <span>LeetCode (300+)</span>
+              <span>LeetCode</span>
             </a>
           </motion.div>
         </div>

@@ -180,7 +180,7 @@ export default function Contact() {
                   className="inline-flex items-center gap-2 text-[#F5F5F5] hover:text-[#38BDF8] transition-colors group"
                 >
                   <LeetCodeIcon size={15} />
-                  <span>LeetCode Profile (300+ Solved)</span>
+                  <span>LeetCode Profile</span>
                   <ArrowUpRight size={13} className="text-[#71717A] group-hover:text-[#38BDF8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </a>
               </div>

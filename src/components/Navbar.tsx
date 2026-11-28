@@ -245,7 +245,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-xs text-[#A1A1AA] hover:text-[#38BDF8]"
             >
-              <span>&gt; LeetCode (300+ Solved)</span>
+              <span>&gt; LeetCode Profile</span>
             </a>
           </div>
         </div>

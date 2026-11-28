@@ -208,7 +208,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       {
         name: "Data Structures & Algorithms",
-        description: "Arrays, lists, trees, graphs, sorting, searching, and complexity analysis (300+ problems solved)",
+        description: "Arrays, lists, trees, graphs, sorting, searching, and complexity analysis (300+ problems solved across online platforms)",
       },
       {
         name: "OOP",

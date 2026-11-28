@@ -63,7 +63,7 @@ export default function About() {
               With a strong foundation in Python, Java, SQL, Flask, FastAPI, Pandas, NumPy, and Scikit-learn, I focus on engineering backend systems, automated data validation pipelines, and analytical tools that solve real-world problems.
             </p>
             <p>
-              My engineering methodology prioritizes core computer science fundamentals: algorithmic problem solving (300+ problems solved across DSA and SQL), structured relational database schema design, clean RESTful APIs, and verifiable data quality workflows.
+              My engineering methodology prioritizes core computer science fundamentals: algorithmic problem solving (300+ problems solved across multiple platforms covering DSA and SQL), structured relational database schema design, clean RESTful APIs, and verifiable data quality workflows.
             </p>
           </div>
         </motion.div>
